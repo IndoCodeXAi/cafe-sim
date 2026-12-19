@@ -289,4 +289,7 @@ if __name__ == "__main__":
     for name, parts in MODELS.items():
         tris = write_glb(name, parts)
         print(name, tris, "triangles")
-    render_scene()
+    try:
+        render_scene()
+    except ImportError:
+        print('Pillow not available; skipping preview render (CI)')
